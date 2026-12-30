@@ -56,7 +56,7 @@ export function csv(plantes, zones) {
   return '\ufeff' + [[...cols.map((c) => LIBELLES[c]), 'Position x (m)', 'Position y (m)'], ...lignes].map((l) => l.map(q).join(';')).join('\r\n');
 }
 
-const GENRES = [[/pomm|poir|coing/, 'pomme'], [/tomat/, 'tomate'], [/courg|concomb|courge/, 'courgette'], [/framb|mur(e|ier)|cassis|groseil|myrtil/, 'framboise'], [/frais/, 'fraise'], [/ros(e|ier)|pivoin|camelia|dahlia/, 'rose'], [/lavand|sauge|iris|glycin/, 'lavande'], [/haie|charm|laurier|thuya|buis|troen/, 'haie'], [/pelous|gazon|prair/, 'herbe']];
+const GENRES = [[/oliv/, 'olivier'], [/pomm|poir|coing/, 'pomme'], [/tomat/, 'tomate'], [/courg|concomb|courge/, 'courgette'], [/framb|mur(e|ier)|cassis|groseil|myrtil/, 'framboise'], [/frais/, 'fraise'], [/ros(e|ier)|pivoin|camelia|dahlia/, 'rose'], [/lavand|sauge|iris|glycin/, 'lavande'], [/haie|charm|laurier|thuya|buis|troen/, 'haie'], [/pelous|gazon|prair/, 'herbe']];
 export function genre({ nom, categorie }) {
   const n = normaliser(nom);
   return GENRES.find(([r]) => r.test(n))?.[1] ?? { Verger: 'pomme', Ornement: 'lavande', 'Pelouse et extérieurs': 'herbe' }[categorie] ?? 'basilic';

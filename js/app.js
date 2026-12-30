@@ -57,7 +57,7 @@ function ecranConnexion() {
     e.preventDefault(); b.disabled = true; b.textContent = 'Ouverture…'; erreur.textContent = '';
     try { await connecter(code.value.trim()); monter(); }
     catch (x) { erreur.textContent = x.message; b.disabled = false; b.textContent = 'Ouvrir le jardin'; }
-  } }, h('h1', {}, 'Notre jardin'),
+  } }, vignette({ nom: 'olivier' }), h('h1', {}, 'Notre jardin'),
   etat.moi && etat.file.length > 0 && h('p', {}, `${etat.file.length} élément(s) de ${etat.moi.nom} attendent d'être envoyés. Ils partiront dès que son code sera accepté.`),
   h('label', {}, 'Votre code d\'accès', code), erreur, b, h('p', { class: 'discret' }, 'Le code n\'est demandé qu\'une fois sur cet appareil. Cette étape demande du réseau.'));
 }
